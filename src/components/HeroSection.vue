@@ -2,14 +2,19 @@
 import { ref, onMounted, onUnmounted } from "vue";
 import ParticleCanvas from "./ParticleCanvas.vue";
 import { useTypingEffect } from "../composables/useTypingEffect";
+import { useDriveMode } from "../composables/useDriveMode";
+import { profile } from "../data/resume";
+
+const { open: openDrive } = useDriveMode();
 
 const isVisible = ref(false);
 
 const { displayText } = useTypingEffect([
   "Frontend Developer",
-  "Vue.js Expert",
-  "UI Enthusiast",
-  "Problem Solver",
+  "Vue & Nuxt Specialist",
+  "Angular · React · TypeScript",
+  "Design-System Builder",
+  "Performance Optimizer",
 ]);
 
 // Stats counter animation
@@ -22,8 +27,9 @@ interface StatItem {
 
 const stats = ref<StatItem[]>([
   { label: "Years Experience", target: 3, suffix: "+", current: 0 },
-  { label: "Users Served", target: 1000, suffix: "+", current: 0 },
-  { label: "Projects Delivered", target: 6, suffix: "+", current: 0 },
+  { label: "Government Users Served", target: 1000, suffix: "+", current: 0 },
+  { label: "Sales Lift · Smashi Campaign", target: 240, suffix: "%", current: 0 },
+  { label: "Production Products Shipped", target: 6, suffix: "", current: 0 },
 ]);
 
 const statsVisible = ref(false);
@@ -169,9 +175,11 @@ const techOrbitItems = [
           <p
             class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl leading-relaxed"
           >
-            3+ years of expertise building modern web applications with Vue,
-            React, Angular, and TypeScript. Passionate about creating clean,
-            responsive interfaces and exceptional user experiences.
+            I build scalable, high-performance web apps with
+            <span class="text-slate-200">Vue, Nuxt, Angular, React</span> and
+            <span class="text-slate-200">TypeScript</span>, from government
+            platforms for 1,000+ users to MENA streaming products and smart TV
+            apps. Clean code, fast interfaces, real business results.
           </p>
 
           <div class="flex gap-4 justify-center lg:justify-start flex-wrap">
@@ -186,21 +194,54 @@ const techOrbitItems = [
             >
               View My Work
             </button>
-            <button
-              @click="scrollToSection('contact')"
+            <a
+              :href="profile.resumeUrl"
+              target="_blank"
               @mousemove="handleMagnetic"
               @mouseleave="resetMagnetic"
-              class="magnetic-btn px-8 py-4 border-2 border-purple-500/50 text-purple-300 rounded-lg font-semibold hover:bg-purple-500/10 hover:border-purple-400 transition-all duration-300"
+              class="magnetic-btn inline-flex items-center gap-2 px-8 py-4 border-2 border-purple-500/50 text-purple-300 rounded-lg font-semibold hover:bg-purple-500/10 hover:border-purple-400 transition-all duration-300"
             >
-              Get In Touch
-            </button>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M6 20h12a2 2 0 002-2V8l-6-6H6a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+              Résumé
+            </a>
           </div>
+
+          <!-- Drive mode CTA -->
+          <button
+            @click="openDrive"
+            class="drive-cta group mt-6 inline-flex items-center gap-4 pl-3 pr-5 py-3 rounded-2xl text-left"
+          >
+            <span
+              class="drive-cta-icon flex items-center justify-center w-12 h-12 rounded-xl text-2xl"
+              aria-hidden="true"
+              >🏎️</span
+            >
+            <span>
+              <span class="block text-[11px] uppercase tracking-[0.2em] font-bold text-cyan-300"
+                >New · Interactive 3D</span
+              >
+              <span class="block font-semibold text-slate-100"
+                >Take the scenic route: drive through my career</span
+              >
+            </span>
+            <svg
+              class="w-5 h-5 text-slate-400 group-hover:text-white group-hover:translate-x-1 transition-all"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
 
           <!-- Social links -->
           <div class="flex gap-6 justify-center lg:justify-start mt-8">
             <a
               href="https://github.com/ShikoFCAI"
               target="_blank"
+              aria-label="GitHub"
               class="text-slate-400 hover:text-cyan-400 transition-all duration-300 hover:scale-110 hover:-translate-y-1"
             >
               <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
@@ -212,6 +253,7 @@ const techOrbitItems = [
             <a
               href="https://www.linkedin.com/in/sherif-aboraya"
               target="_blank"
+              aria-label="LinkedIn"
               class="text-slate-400 hover:text-purple-400 transition-all duration-300 hover:scale-110 hover:-translate-y-1"
             >
               <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
@@ -222,6 +264,7 @@ const techOrbitItems = [
             </a>
             <a
               href="mailto:sherifaboraya24@gmail.com"
+              aria-label="Email"
               class="text-slate-400 hover:text-pink-400 transition-all duration-300 hover:scale-110 hover:-translate-y-1"
             >
               <svg
@@ -295,9 +338,12 @@ const techOrbitItems = [
               }"
             >
               <img
-                src="/me.jpg"
+                src="/me.webp"
                 alt="Sherif Aboraya"
-                class="w-full h-full object-cover photo-reveal scale-125"
+                width="900"
+                height="900"
+                fetchpriority="high"
+                class="w-full h-full object-cover photo-reveal"
               />
               <!-- Shine overlay on hover -->
               <div
@@ -342,10 +388,10 @@ const techOrbitItems = [
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10',
         ]"
       >
-        <div class="flex gap-8 md:gap-16 justify-center flex-wrap">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 max-w-4xl mx-auto">
           <div v-for="stat in stats" :key="stat.label" class="text-center">
             <div class="text-3xl md:text-4xl font-bold text-gradient-rainbow">
-              {{ stat.current }}{{ stat.suffix }}
+              {{ stat.current.toLocaleString("en-US") }}{{ stat.suffix }}
             </div>
             <div class="text-slate-400 text-sm mt-1">{{ stat.label }}</div>
           </div>
@@ -374,6 +420,59 @@ const techOrbitItems = [
 </template>
 
 <style scoped>
+/* Drive mode call-to-action with a spinning gradient border */
+.drive-cta {
+  position: relative;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  isolation: isolate;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.drive-cta::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--border-angle),
+    #06b6d4,
+    #8b5cf6,
+    #ec4899,
+    #f59e0b,
+    #06b6d4
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotate-gradient 4s linear infinite;
+  pointer-events: none;
+}
+.drive-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -12px rgba(139, 92, 246, 0.45);
+}
+.drive-cta-icon {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(139, 92, 246, 0.25));
+}
+.drive-cta:hover .drive-cta-icon {
+  animation: vroom 0.6s ease-in-out infinite;
+}
+@keyframes vroom {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(2px) rotate(-3deg);
+  }
+  75% {
+    transform: translateX(-1px) rotate(2deg);
+  }
+}
+
 .typing-cursor {
   animation: blink 1s step-end infinite;
   font-weight: 300;

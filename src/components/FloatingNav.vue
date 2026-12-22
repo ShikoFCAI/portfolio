@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, onMounted, onUnmounted, watch } from "vue";
+import { useDriveMode } from "../composables/useDriveMode";
+
+const { open: openDrive } = useDriveMode();
 
 const isVisible = ref(false);
 const activeSection = ref("");
@@ -8,6 +11,7 @@ const sections = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
   { id: "github", label: "GitHub" },
   { id: "contact", label: "Contact" },
 ];
@@ -23,6 +27,15 @@ function handleScroll() {
     }
   }
 }
+
+// keep the active pill visible when the nav scrolls horizontally on phones
+const bar = ref<HTMLElement | null>(null);
+watch(activeSection, (id) => {
+  const el = bar.value?.querySelector<HTMLElement>(`[data-nav="${id}"]`);
+  if (!bar.value || !el) return;
+  const target = el.offsetLeft - (bar.value.clientWidth - el.offsetWidth) / 2;
+  bar.value.scrollTo({ left: target, behavior: "smooth" });
+});
 
 function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -47,14 +60,16 @@ onUnmounted(() => {
     "
   >
     <div
-      class="flex gap-1 px-2 py-2 rounded-full border border-slate-700/50 shadow-2xl shadow-black/20"
+      ref="bar"
+      class="flex gap-1 px-2 py-2 rounded-full max-w-[calc(100vw-1.5rem)] overflow-x-auto no-scrollbar border border-slate-700/50 shadow-2xl shadow-black/20"
       style="background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(16px)"
     >
       <button
         v-for="section in sections"
         :key="section.id"
+        :data-nav="section.id"
         @click="scrollTo(section.id)"
-        class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+        class="px-3 md:px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300"
         :class="
           activeSection === section.id
             ? 'text-white shadow-lg'
@@ -68,6 +83,22 @@ onUnmounted(() => {
       >
         {{ section.label }}
       </button>
+      <button
+        @click="openDrive"
+        class="px-3 md:px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap text-amber-300 hover:bg-amber-400/15 transition-colors duration-300"
+        title="Drive through the portfolio in 3D"
+      >
+        🏎️ Drive
+      </button>
     </div>
   </nav>
 </template>
+
+<style scoped>
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+</style>

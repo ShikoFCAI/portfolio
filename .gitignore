@@ -23,3 +23,6 @@ dist-ssr
 *.sw?
 
 pnpm-lock.yaml
+# Build output (Vercel builds from source)
+dist
+*.tsbuildinfo

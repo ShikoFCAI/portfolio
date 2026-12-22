@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { useScrollAnimation } from "../composables/useScrollAnimation";
+import { useToast } from "../composables/useToast";
+import { useDriveMode } from "../composables/useDriveMode";
+import { profile } from "../data/resume";
 
 useScrollAnimation();
+const { show } = useToast();
+const { open: openDrive } = useDriveMode();
 
 interface ContactInfo {
   icon: string;
@@ -37,10 +42,13 @@ const contacts: ContactInfo[] = [
   },
 ];
 
-const copyToClipboard = (text: string) => {
-  navigator.clipboard.writeText(text).then(() => {
-    alert("Copied to clipboard!");
-  });
+const copyToClipboard = async (label: string, text: string) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    show(`${label} copied to clipboard`);
+  } catch {
+    show(`Couldn't copy, it's ${text}`);
+  }
 };
 </script>
 
@@ -140,7 +148,9 @@ const copyToClipboard = (text: string) => {
                       contact.label === 'Phone' || contact.label === 'Email'
                     "
                     class="text-rose-400 hover:text-rose-300 transition-colors p-2"
-                    @click.prevent="copyToClipboard(contact.value)"
+                    :aria-label="`Copy ${contact.label.toLowerCase()}`"
+                    :title="`Copy ${contact.label.toLowerCase()}`"
+                    @click.prevent="copyToClipboard(contact.label, contact.value)"
                   >
                     <svg
                       class="w-6 h-6 fill-current text-rose-400"
@@ -197,7 +207,8 @@ const copyToClipboard = (text: string) => {
                 <span class="text-gradient-rose">Amazing</span> Together
               </h3>
               <p class="text-slate-300 text-lg mb-2 max-w-xl mx-auto">
-                3+ years of frontend expertise, ready for your next challenge
+                3+ years shipping production frontends with Vue, Nuxt, Angular
+                and TypeScript, ready for your next challenge
               </p>
               <p class="text-slate-400 mb-8">
                 Based in Egypt · Open to remote worldwide · Freelance &
@@ -230,6 +241,7 @@ const copyToClipboard = (text: string) => {
                 <a
                   href="https://www.linkedin.com/in/sherif-aboraya"
                   target="_blank"
+                  rel="noopener"
                   class="inline-flex items-center gap-2 px-8 py-4 text-slate-200 rounded-xl font-semibold border border-slate-600 hover:border-rose-500/50 hover:bg-rose-500/10 transition-all duration-300 transform hover:scale-105"
                 >
                   <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -239,7 +251,23 @@ const copyToClipboard = (text: string) => {
                   </svg>
                   Connect on LinkedIn
                 </a>
+                <a
+                  :href="profile.resumeUrl"
+                  target="_blank"
+                  class="inline-flex items-center gap-2 px-8 py-4 text-slate-200 rounded-xl font-semibold border border-slate-600 hover:border-rose-500/50 hover:bg-rose-500/10 transition-all duration-300 transform hover:scale-105"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M6 20h12a2 2 0 002-2V8l-6-6H6a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                  Résumé PDF
+                </a>
               </div>
+              <button
+                class="mt-6 text-sm text-slate-400 hover:text-cyan-300 transition-colors"
+                @click="openDrive"
+              >
+                Or skip the forms and drive to the finish line 🏁
+              </button>
             </div>
           </div>
         </div>

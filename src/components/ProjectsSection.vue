@@ -1,102 +1,9 @@
 <script setup lang="ts">
 import { reactive } from "vue";
 import { useScrollAnimation } from "../composables/useScrollAnimation";
+import { projects } from "../data/resume";
 
 useScrollAnimation();
-
-interface Project {
-  name: string;
-  description: string;
-  technologies: string[];
-  link?: string;
-  highlights?: string[];
-  image: string;
-  accentColor: string;
-}
-
-const projects: Project[] = [
-  {
-    name: "Trasul Plus",
-    description:
-      "Gmail-style internal messaging platform serving 1,000+ Kuwait Ministry of Finance employees — centralised communication across 15+ departments",
-    technologies: ["Vue 3", "Nuxt 4", "TypeScript", "Tailwind CSS"],
-    image: "/screenshots/trasul-plus.png",
-    accentColor: "#06b6d4",
-    highlights: [
-      "Replaced legacy email chains with threaded conversations, cutting avg response time",
-      "Built advanced filters and bulk actions handling thousands of daily messages",
-      "Implemented delegation workflows enabling seamless authority hand-offs",
-    ],
-  },
-  {
-    name: "Smashi TV",
-    description:
-      "Full-scale streaming platform rebuild for MENA audiences — shipped from scratch in 3 months with 2× faster load times",
-    technologies: ["Vue 3", "Nuxt 3", "TypeScript", "Tailwind CSS"],
-    link: "https://smashi.tv",
-    image: "/screenshots/smashi-tv.png",
-    accentColor: "#8b5cf6",
-    highlights: [
-      "Rebuilt entire frontend from legacy codebase, halving page load times",
-      "Engineered custom video player with adaptive streaming & DRM",
-      "Designed and launched discount campaign that drove 240% sales lift",
-    ],
-  },
-  {
-    name: "Heart Of Rak",
-    description:
-      "Official Ras Al Khaimah Government platform showcasing tourism, business, and community — multi-language, high-traffic",
-    technologies: ["Vue 3", "Nuxt 3", "TypeScript"],
-    link: "https://heartofrak.com",
-    image: "/screenshots/heart-of-rak.png",
-    accentColor: "#f59e0b",
-    highlights: [
-      "Delivered bilingual (AR/EN) content platform with RTL-first architecture",
-      "Optimised Lighthouse score to 90+ for performance & accessibility",
-      "Integrated CMS-driven dynamic content for rapid government updates",
-    ],
-  },
-  {
-    name: "Luftborn Internal HR",
-    description:
-      "Company-wide HR system managing PTO, time tracking, and employee lifecycle for a 100+ person organisation",
-    technologies: ["Angular 18/19", "TypeScript", "Tailwind CSS"],
-    link: "https://www.luftborn.com/home",
-    image: "/screenshots/luftborn-hr.png",
-    accentColor: "#ec4899",
-    highlights: [
-      "Built 5 core modules automating PTO approvals, time logs, and payroll prep",
-      "Designed role-based access matrix securing data across 4 permission tiers",
-      "Reduced HR admin overhead by unifying fragmented spreadsheet workflows",
-    ],
-  },
-  {
-    name: "E-Tendering Platform",
-    description:
-      "End-to-end digital procurement platform for Kuwait government — tender creation, bid management, and committee evaluation",
-    technologies: ["Vue 3", "Nuxt 4", "TypeScript"],
-    image: "/screenshots/e-tendering.png",
-    accentColor: "#10b981",
-    highlights: [
-      "Digitised full tender lifecycle from draft to award, eliminating paper-based delays",
-      "Built multi-stage evaluation workflow with committee scoring and audit trail",
-      "Implemented secure document vault with versioning and access controls",
-    ],
-  },
-  {
-    name: "Smashi TV App",
-    description:
-      "Dedicated Smart TV streaming app for Samsung Tizen — certified and shipped to the Samsung TV app store",
-    technologies: ["HTML5", "CSS3", "JavaScript", "jQuery"],
-    image: "/screenshots/smashi-tv-app.png",
-    accentColor: "#6366f1",
-    highlights: [
-      "Engineered spatial-navigation system for D-pad remote control",
-      "Passed Samsung Tizen QA certification on first submission",
-      "Achieved <3s cold-start launch on mid-range TV hardware",
-    ],
-  },
-];
 
 // 3D tilt + spotlight tracking per card
 const cardStates = reactive<
@@ -185,12 +92,26 @@ function handleCardLeave(index: number) {
               <div class="relative overflow-hidden aspect-video">
                 <img
                   :src="project.image"
+                  loading="lazy"
+                  decoding="async"
+                  width="1280"
+                  height="720"
                   :alt="`${project.name} screenshot`"
                   class="w-full h-full object-cover transition-transform duration-500"
                   :class="
                     cardStates[index]?.isHovered ? 'scale-110' : 'scale-100'
                   "
                 />
+                <span
+                  v-if="project.badge"
+                  class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold backdrop-blur-md border"
+                  :style="{
+                    color: project.accentColor,
+                    borderColor: project.accentColor + '60',
+                    background: 'rgba(15,23,42,0.75)',
+                  }"
+                  >{{ project.badge }}</span
+                >
                 <div
                   class="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
                   :style="{
@@ -201,6 +122,7 @@ function handleCardLeave(index: number) {
                     v-if="project.link"
                     :href="project.link"
                     target="_blank"
+                    rel="noopener"
                     class="px-4 py-2 rounded-lg text-white text-sm font-medium transition-all duration-200 hover:scale-105"
                     :style="{ background: project.accentColor }"
                   >
@@ -219,6 +141,8 @@ function handleCardLeave(index: number) {
                     v-if="project.link"
                     :href="project.link"
                     target="_blank"
+                    rel="noopener"
+                    :aria-label="`Visit ${project.name}`"
                     class="transition-colors duration-200"
                     :style="{ color: project.accentColor }"
                   >
@@ -238,6 +162,12 @@ function handleCardLeave(index: number) {
                   </a>
                 </div>
 
+                <p
+                  class="text-xs font-semibold uppercase tracking-wider mb-2"
+                  :style="{ color: project.accentColor }"
+                >
+                  {{ project.tagline }}
+                </p>
                 <p class="text-slate-300 mb-4 text-sm">
                   {{ project.description }}
                 </p>

@@ -3,108 +3,7 @@ import { useScrollAnimation } from "../composables/useScrollAnimation";
 
 useScrollAnimation();
 
-interface Skill {
-  name: string;
-  icon?: string;
-}
-
-interface SkillCategory {
-  title: string;
-  skills: Skill[];
-}
-
-const skillCategories: SkillCategory[] = [
-  {
-    title: "Frontend Frameworks",
-    skills: [
-      {
-        name: "Vue 3",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
-      },
-      {
-        name: "Nuxt 3/4",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nuxtjs/nuxtjs-original.svg",
-      },
-      {
-        name: "Angular 18/19",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg",
-      },
-      {
-        name: "React",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-      },
-    ],
-  },
-  {
-    title: "Languages",
-    skills: [
-      {
-        name: "TypeScript",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-      },
-      {
-        name: "JavaScript (ES6+)",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-      },
-      {
-        name: "HTML5",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-      },
-      {
-        name: "CSS3",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-      },
-    ],
-  },
-  {
-    title: "Styling & UI",
-    skills: [
-      {
-        name: "Tailwind CSS",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
-      },
-      { name: "Nuxt UI" },
-      {
-        name: "Vuetify",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuetify/vuetify-original.svg",
-      },
-      { name: "ShadCN UI" },
-      {
-        name: "Bootstrap",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
-      },
-    ],
-  },
-  {
-    title: "Tools & Platforms",
-    skills: [
-      {
-        name: "Git",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-      },
-      {
-        name: "Azure DevOps",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg",
-      },
-      { name: "REST APIs" },
-      {
-        name: "Vite",
-        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg",
-      },
-    ],
-  },
-  {
-    title: "Concepts",
-    skills: [
-      { name: "SPA" },
-      { name: "CSR" },
-      { name: "SSR" },
-      { name: "SSG" },
-      { name: "Component Architecture" },
-      { name: "Responsive Design" },
-    ],
-  },
-];
+import { skillCategories } from "../data/resume";
 </script>
 
 <template>
@@ -119,7 +18,7 @@ const skillCategories: SkillCategory[] = [
         <p
           class="text-slate-400 text-center mb-16 animate-on-scroll opacity-0 transition-all duration-700 delay-100 transform translate-y-10"
         >
-          Expertise in modern web technologies and best practices
+          The tools I use to ship fast, maintainable frontends
         </p>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -147,9 +46,15 @@ const skillCategories: SkillCategory[] = [
                   <img
                     v-if="skill.icon"
                     :src="skill.icon"
-                    :alt="skill.name"
+                    alt=""
+                    loading="lazy"
                     class="w-4 h-4"
                   />
+                  <span
+                    v-else
+                    class="w-2 h-2 rounded-full"
+                    :style="{ background: skill.color }"
+                  ></span>
                   {{ skill.name }}
                 </span>
               </div>

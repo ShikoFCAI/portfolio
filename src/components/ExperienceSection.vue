@@ -1,61 +1,8 @@
 <script setup lang="ts">
 import { useScrollAnimation } from "../composables/useScrollAnimation";
+import { experiences } from "../data/resume";
 
 useScrollAnimation();
-
-interface Experience {
-  company: string;
-  role: string;
-  period: string;
-  location: string;
-  description: string[];
-  technologies: string[];
-  link: string;
-}
-
-const experiences: Experience[] = [
-  {
-    company: "NexGen Solutions",
-    role: "Mid-level Frontend Developer",
-    period: "July 2024 - Present",
-    location: "Remote - Kuwait",
-    description: [
-      "Architected enterprise government web applications for the Kuwait Ministry of Finance, serving 1,000+ internal users daily with zero critical frontend incidents",
-      "Designed a reusable component library and design-system patterns that reduced UI duplication by 40% across 3 major modules",
-      "Cut average page load time by 35% through code-splitting, lazy loading, and render-cycle optimisation",
-      "Streamlined cross-functional collaboration in Agile sprints using Git and Azure DevOps across a 12-person team",
-    ],
-    technologies: ["Vue 3", "Nuxt 4", "TypeScript", "Tailwind CSS"],
-    link: "https://www.nexgen-kw.com/",
-  },
-  {
-    company: "Luftborn",
-    role: "Frontend Developer",
-    period: "March 2024 - July 2024",
-    location: "Hybrid - Egypt/Denmark",
-    description: [
-      "Built 5 core modules for an internal HR system used company-wide, including PTO tracking, time logging, and employee lifecycle management",
-      "Established enterprise-level component patterns adopted as team standard, cutting new-feature delivery time by ~30%",
-      "Collaborated with full-stack engineers across Egypt and Denmark in 2-week Agile sprints with zero sprint-blocker handoff delays",
-    ],
-    technologies: ["Angular 18/19", "TypeScript", "Tailwind CSS"],
-    link: "https://www.luftborn.com",
-  },
-  {
-    company: "Augustus Media",
-    role: "Frontend Developer",
-    period: "October 2022 - March 2024",
-    location: "On-site - Egypt/Dubai",
-    description: [
-      "Led the full-scale revamp of Smashi TV — rebuilt the entire frontend from scratch with Vue 3 and Nuxt 3, delivering a 2× faster site in 3 months",
-      "Architected and launched a promotional discount campaign that drove a 240% increase in subscription sales",
-      "Developed a custom Smart TV application for Samsung Tizen, working directly with manufacturer QA teams for certification",
-      "Created a modular, mobile-first component system reused across 4 internal products",
-    ],
-    technologies: ["Vue 3", "Nuxt 3", "TypeScript", "Tailwind CSS"],
-    link: "https://augustusmedia.com/",
-  },
-];
 </script>
 
 <template>
@@ -77,7 +24,7 @@ const experiences: Experience[] = [
         <div class="relative">
           <!-- Timeline line -->
           <div
-            class="absolute left-4 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-emerald-500/60 via-emerald-500/30 to-transparent"
+            class="absolute left-4 md:left-8 top-0 bottom-0 w-px bg-linear-to-b from-emerald-500/60 via-emerald-500/30 to-transparent"
           ></div>
 
           <div class="space-y-12">
@@ -117,6 +64,8 @@ const experiences: Experience[] = [
                         v-if="exp.link"
                         :href="exp.link"
                         target="_blank"
+                        rel="noopener"
+                        :aria-label="`${exp.company} website`"
                         class="text-emerald-400 hover:text-emerald-300 transition-colors"
                       >
                         <svg
