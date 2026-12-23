@@ -1275,6 +1275,7 @@ export class DriveGame {
       { x: SKILL_XS[2], north: true },
       { x: SKILL_XS[0], north: false },
       { x: SKILL_XS[1], north: false },
+      { x: SKILL_XS[2], north: false },
     ];
     skillCategories.forEach((cat, ci) => {
       const spot = spots[ci];

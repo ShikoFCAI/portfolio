@@ -5,6 +5,7 @@ export const profile = {
   name: "Sherif Aboraya",
   fullName: "Sherif Hesham Aboraya",
   title: "Frontend Developer",
+  specialty: "Vue.js & Nuxt",
   location: "Cairo, Egypt",
   email: "sherifaboraya24@gmail.com",
   phone: "+20 1092129390",
@@ -15,9 +16,7 @@ export const profile = {
   website: "https://sherif-aboraya-portfolio.vercel.app/",
   resumeUrl: "/Sherif_Aboraya_Resume.pdf",
   summary:
-    "Frontend Developer with 4+ years of experience building scalable, high-performance web applications with Vue, Nuxt, React, Angular and TypeScript. I build responsive UI systems, reusable component architectures and production-grade apps used by real users, from government platforms to regional streaming products.",
-  focus:
-    "I care about clean, maintainable code and fast, user-friendly interfaces that serve real business goals. I'm currently going deeper on React and modern frontend architecture.",
+    "Frontend Developer with 4+ years of experience building production web applications with Vue 3, Nuxt and TypeScript, from government platforms used by 1,000+ staff to regional media and streaming sites. Focused on reusable component architecture, performance and clean, maintainable code, working closely with designers, backend engineers and product teams in Agile workflows.",
 };
 
 export interface Experience {
@@ -35,15 +34,18 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     company: "NexGen Solutions",
-    role: "Mid-level Frontend Developer",
+    role: "Frontend Developer",
     period: "July 2024 – Present",
     start: "2024",
     location: "Remote · Kuwait",
     description: [
       "Develop enterprise-grade government web applications for the Kuwait Ministry of Finance, serving 1,000+ internal users across multiple departments",
-      "Build scalable, reusable UI components and design-system patterns that improve maintainability, consistency and development velocity",
-      "Optimize frontend performance and architecture, improving page load times and reducing technical debt in a large-scale codebase",
-      "Collaborate with backend, design, product and QA in Agile workflows using Git and Azure DevOps",
+      "Helped migrate the applications from Nuxt 3 to Nuxt 4, moving the stack to the latest major release",
+      "Trasul Plus: built a Gmail-like internal messaging platform for 1,000+ Ministry employees, with inbox management, threaded conversations, advanced filters, file attachments, user delegations and entrustment workflows",
+      "E-Tendering: developed a government tendering platform covering tender creation, bid submission, evaluation committees and procurement workflows",
+      "Built reusable UI components and design-system patterns, improving maintainability, consistency and speed",
+      "Optimized performance and architecture, improving page load times and cutting technical debt in a large codebase",
+      "Collaborate with backend, design, product and QA teams in Agile workflows using Git and Azure DevOps",
     ],
     technologies: ["Nuxt 4", "Vue 3", "TypeScript", "JavaScript", "Tailwind CSS"],
     link: "https://www.nexgen-kw.com/",
@@ -56,11 +58,11 @@ export const experiences: Experience[] = [
     start: "2024",
     location: "Hybrid · Egypt / Denmark",
     description: [
-      "Developed core modules for an internal HR management system: PTO tracking, time logging and employee lifecycle management",
-      "Worked with frontend and full-stack teams in Agile sprints to design, implement and deliver production-ready HR workflows",
-      "Built responsive, reusable UI components with Tailwind and enterprise UI patterns for consistency, scalability and usability",
+      "Developed core modules of an internal HR management system, including PTO tracking, time logging, employee lifecycle management, role-based access, approval workflows and an employee directory",
+      "Built responsive, reusable UI components with Tailwind and enterprise UI patterns for a consistent, usable platform",
+      "Worked with frontend and full-stack teams in Agile sprints to deliver production-ready HR workflows",
     ],
-    technologies: ["Angular 18/19", "TypeScript", "JavaScript", "Tailwind CSS"],
+    technologies: ["Angular", "TypeScript", "Tailwind CSS"],
     link: "https://www.luftborn.com/",
     color: "#ec4899",
   },
@@ -71,12 +73,13 @@ export const experiences: Experience[] = [
     start: "2022",
     location: "On-site · Egypt / Dubai",
     description: [
-      "Led a full revamp of the Smashi TV website with Vue 3, Nuxt 3 and Tailwind: a high-performance, mobile-first platform with better UX",
-      "Launched a discount campaign with product and marketing that increased sales by 240%",
-      "Developed a Smart TV application for Tizen with HTML, CSS, JavaScript and jQuery, optimized for resource-constrained devices",
+      "Led a full rebuild of the Smashi TV website, a MENA streaming and media platform for business, tech, sports and culture content, using Vue 3, Nuxt 3, TypeScript and Tailwind, delivering a fast, mobile-first experience",
+      "Launched a discount campaign with product and marketing stakeholders that increased sales by 240%",
+      "Developed Heart of RAK, a government-backed content platform for the Ras Al Khaimah Government Media Office showcasing life, tourism and business in the emirate, using Vue 3, Nuxt 3 and TypeScript",
+      "Built the Smashi TV Smart TV app for Tizen and webOS using HTML, CSS, JavaScript, Bootstrap and jQuery, optimized for resource-constrained devices, and worked directly with TV manufacturers to deploy it on in-store and consumer devices",
       "Built reusable, responsive UI components with JavaScript, TypeScript and Tailwind for consistent, scalable development",
     ],
-    technologies: ["Vue 3", "Nuxt 3", "TypeScript", "Tailwind CSS", "jQuery"],
+    technologies: ["Vue 3", "Nuxt 3", "TypeScript", "Tailwind CSS", "jQuery", "Bootstrap"],
     link: "https://augustusmedia.com/",
     color: "#8b5cf6",
   },
@@ -104,9 +107,9 @@ export const projects: Project[] = [
     link: "https://smashi.tv/",
     image: "/screenshots/smashi-tv.webp",
     accentColor: "#8b5cf6",
-    badge: "Complete refactor",
+    badge: "Full rebuild",
     highlights: [
-      "Led the full frontend refactor into a fast, mobile-first Nuxt 3 app",
+      "Led the full rebuild into a fast, mobile-first Nuxt 3 app",
       "Shipped the discount campaign that drove a 240% increase in sales",
       "Serves web audiences alongside the Smashi smart TV and mobile apps",
     ],
@@ -131,7 +134,7 @@ export const projects: Project[] = [
     tagline: "Ras Al Khaimah Government Media Office",
     description:
       "A government-backed content platform showcasing life, tourism, business and community in Ras Al Khaimah for residents, visitors and investors.",
-    technologies: ["Vue 3", "Nuxt 3", "TypeScript", "JavaScript"],
+    technologies: ["Vue 3", "Nuxt 3", "TypeScript"],
     link: "https://heartofrak.com/",
     image: "/screenshots/heart-of-rak.webp",
     accentColor: "#f59e0b",
@@ -162,7 +165,7 @@ export const projects: Project[] = [
     tagline: "HR management system",
     description:
       "An internal HR system covering PTO, time logging, employee management, role-based access, approval workflows and an employee directory.",
-    technologies: ["Angular 18/19", "TypeScript", "JavaScript", "Tailwind CSS"],
+    technologies: ["Angular", "TypeScript", "Tailwind CSS"],
     link: "https://www.luftborn.com/",
     image: "/screenshots/luftborn-hr.webp",
     accentColor: "#ec4899",
@@ -206,12 +209,12 @@ const devicon = (path: string) =>
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Frontend Frameworks",
+    title: "Vue Ecosystem",
     skills: [
       { name: "Vue 3", icon: devicon("vuejs/vuejs-original.svg"), color: "#42b883" },
       { name: "Nuxt 3/4", icon: devicon("nuxtjs/nuxtjs-original.svg"), color: "#00dc82" },
-      { name: "Angular 18/19", icon: devicon("angular/angular-original.svg"), color: "#dd0031" },
-      { name: "React", icon: devicon("react/react-original.svg"), color: "#61dafb" },
+      { name: "Nuxt UI", color: "#00dc82" },
+      { name: "Vuetify", icon: devicon("vuetify/vuetify-original.svg"), color: "#1867c0" },
     ],
   },
   {
@@ -224,31 +227,37 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "Styling & UI",
+    title: "Styling",
     skills: [
       { name: "Tailwind CSS", icon: devicon("tailwindcss/tailwindcss-original.svg"), color: "#38bdf8" },
-      { name: "Nuxt UI", color: "#00dc82" },
-      { name: "Vuetify", icon: devicon("vuetify/vuetify-original.svg"), color: "#1867c0" },
-      { name: "ShadCN UI", color: "#e2e8f0" },
+      { name: "shadcn/ui", color: "#e2e8f0" },
       { name: "Bootstrap", icon: devicon("bootstrap/bootstrap-original.svg"), color: "#7952b3" },
     ],
   },
   {
-    title: "Tools & Platforms",
+    title: "Also Worked With",
+    skills: [
+      { name: "Angular", icon: devicon("angular/angular-original.svg"), color: "#dd0031" },
+      { name: "React", icon: devicon("react/react-original.svg"), color: "#61dafb" },
+      { name: "jQuery", icon: devicon("jquery/jquery-original.svg"), color: "#0769ad" },
+      { name: "Smart TV (Tizen, webOS)", color: "#6366f1" },
+    ],
+  },
+  {
+    title: "Tools",
     skills: [
       { name: "Git", icon: devicon("git/git-original.svg"), color: "#f05032" },
       { name: "Azure DevOps", icon: devicon("azure/azure-original.svg"), color: "#0078d4" },
       { name: "REST APIs", color: "#94a3b8" },
-      { name: "Vite", icon: devicon("vitejs/vitejs-original.svg"), color: "#a855f7" },
     ],
   },
   {
     title: "Concepts",
     skills: [
       { name: "SPA", color: "#f59e0b" },
-      { name: "CSR", color: "#f59e0b" },
       { name: "SSR", color: "#f59e0b" },
       { name: "SSG", color: "#f59e0b" },
+      { name: "CSR", color: "#f59e0b" },
       { name: "Component Architecture", color: "#f59e0b" },
       { name: "Responsive Design", color: "#f59e0b" },
       { name: "Performance Optimization", color: "#f59e0b" },

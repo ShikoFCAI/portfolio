@@ -81,7 +81,7 @@ const card = computed<Card | null>(() => {
       return {
         eyebrow: "Start line",
         title: profile.name,
-        subtitle: `${profile.title} · 4+ years`,
+        subtitle: `${profile.title} · ${profile.specialty} · 4+ years`,
         color: "#22d3ee",
         bullets: [profile.summary],
         links: [

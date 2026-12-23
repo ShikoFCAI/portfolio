@@ -12,7 +12,7 @@ const isVisible = ref(false);
 const { displayText } = useTypingEffect([
   "Frontend Developer",
   "Vue & Nuxt Specialist",
-  "Angular · React · TypeScript",
+  "Vue 3 · Nuxt · TypeScript",
   "Design-System Builder",
   "Performance Optimizer",
 ]);
@@ -121,8 +121,8 @@ function resetPhotoTilt() {
 // Orbiting tech labels
 const techOrbitItems = [
   { label: "Vue", color: "#42b883" },
-  { label: "React", color: "#61dafb" },
-  { label: "Angular", color: "#dd0031" },
+  { label: "JS", color: "#f7df1e" },
+  { label: "Vuetify", color: "#1867c0" },
   { label: "TS", color: "#3178c6" },
   { label: "Nuxt", color: "#00dc82" },
   { label: "Tailwind", color: "#38bdf8" },
@@ -176,7 +176,7 @@ const techOrbitItems = [
             class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl leading-relaxed"
           >
             I build scalable, high-performance web apps with
-            <span class="text-slate-200">Vue, Nuxt, Angular, React</span> and
+            <span class="text-slate-200">Vue 3, Nuxt</span> and
             <span class="text-slate-200">TypeScript</span>, from government
             platforms for 1,000+ users to MENA streaming products and smart TV
             apps. Clean code, fast interfaces, real business results.
