@@ -26,7 +26,7 @@ interface StatItem {
 }
 
 const stats = ref<StatItem[]>([
-  { label: "Years Experience", target: 3, suffix: "+", current: 0 },
+  { label: "Years Experience", target: 4, suffix: "+", current: 0 },
   { label: "Government Users Served", target: 1000, suffix: "+", current: 0 },
   { label: "Sales Lift · Smashi Campaign", target: 240, suffix: "%", current: 0 },
   { label: "Production Products Shipped", target: 6, suffix: "", current: 0 },

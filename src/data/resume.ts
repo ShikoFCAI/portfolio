@@ -15,7 +15,7 @@ export const profile = {
   website: "https://sherif-aboraya-portfolio.vercel.app/",
   resumeUrl: "/Sherif_Aboraya_Resume.pdf",
   summary:
-    "Frontend Developer with 3+ years of experience building scalable, high-performance web applications with Vue, Nuxt, React, Angular and TypeScript. I build responsive UI systems, reusable component architectures and production-grade apps used by real users, from government platforms to regional streaming products.",
+    "Frontend Developer with 4+ years of experience building scalable, high-performance web applications with Vue, Nuxt, React, Angular and TypeScript. I build responsive UI systems, reusable component architectures and production-grade apps used by real users, from government platforms to regional streaming products.",
   focus:
     "I care about clean, maintainable code and fast, user-friendly interfaces that serve real business goals. I'm currently going deeper on React and modern frontend architecture.",
 };

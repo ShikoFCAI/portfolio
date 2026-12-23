@@ -207,7 +207,7 @@ const copyToClipboard = async (label: string, text: string) => {
                 <span class="text-gradient-rose">Amazing</span> Together
               </h3>
               <p class="text-slate-300 text-lg mb-2 max-w-xl mx-auto">
-                3+ years shipping production frontends with Vue, Nuxt, Angular
+                4+ years shipping production frontends with Vue, Nuxt, Angular
                 and TypeScript, ready for your next challenge
               </p>
               <p class="text-slate-400 mb-8">

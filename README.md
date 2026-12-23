@@ -1,6 +1,6 @@
 # Sherif Aboraya · Portfolio
 
-My personal developer portfolio: 3+ years of frontend experience building production web apps for government, media and enterprise clients across Kuwait, the UAE, Denmark and Egypt.
+My personal developer portfolio: 4+ years of frontend experience building production web apps for government, media and enterprise clients across Kuwait, the UAE, Denmark and Egypt.
 
 **Live:** [sherif-aboraya-portfolio.vercel.app](https://sherif-aboraya-portfolio.vercel.app/) · **Drive mode:** [/?drive](https://sherif-aboraya-portfolio.vercel.app/?drive)
 
